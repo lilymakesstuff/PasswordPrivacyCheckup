@@ -69,6 +69,10 @@ input {
   margin: clamp(48px, 10vh, 100px) auto 80px;
 }
 
+.page-content.checkup-active {
+  width: min(100% - 32px, 1040px);
+}
+
 .welcome-card,
 .checkup,
 .completion-card {
@@ -77,6 +81,96 @@ input {
   border-radius: 20px;
   background: #fff;
   box-shadow: 0 18px 50px rgb(25 39 75 / 7%);
+}
+
+.checkup {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.checkup[hidden] {
+  display: none;
+}
+
+.section-directory {
+  position: sticky;
+  top: 24px;
+  padding-right: 24px;
+  border-right: 1px solid var(--color-border);
+}
+
+.directory-label {
+  margin: 0 0 14px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.directory-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directory-button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.directory-button:hover {
+  background: #f4f6fb;
+  color: #17233c;
+}
+
+.directory-button[aria-current="step"] {
+  background: #eef0ff;
+  color: #354bd0;
+}
+
+.directory-button:focus-visible {
+  outline: 3px solid #aeb9ff;
+  outline-offset: 2px;
+}
+
+.directory-number {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 12px;
+}
+
+.directory-button[aria-current="step"] .directory-number {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.checkup-main {
+  min-width: 0;
 }
 
 .eyebrow {
@@ -473,6 +567,28 @@ h2 {
 
 .completion-card .card-copy {
   margin-bottom: 24px;
+}
+
+@media (max-width: 760px) {
+  .page-content.checkup-active {
+    width: min(100% - 32px, 680px);
+  }
+
+  .checkup {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .section-directory {
+    position: static;
+    padding: 0 0 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .directory-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 540px) {

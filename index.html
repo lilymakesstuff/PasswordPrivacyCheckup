@@ -19,23 +19,32 @@
 
     <main class="page-content">
       <section class="welcome-card" id="welcome-card" aria-labelledby="welcome-title">
-        <p class="eyebrow">November 18, 2026</p>
+        <p class="eyebrow">December 9, 2026</p>
         <h1 id="welcome-title">Welcome!</h1>
         <ol class="welcome-instructions">
-          <li>Take a seat anywhere with a GO sign!</li>
-          <li>The checkup instructions stay here. The packet of handouts you may take with you!</li>
-          <li>Work through the checkups at your own pace. We can help you!</li>
-          <li>When you leave, flip the GO sign to a STOP sign on your computer station!</li>
+          <li>Follow the guide that matches your device or account.</li>
+          <li>Check off activities as you complete them.</li>
+          <li>You only need to do what is relevant to you, and you may have some of these already done.</li>
         </ol>
         <button class="primary-button" id="begin-button" type="button">Start checkup</button>
       </section>
 
       <section class="checkup" id="checkup" aria-labelledby="checkup-title" hidden>
-        <p class="eyebrow">To do Today</p>
-        <h1 id="checkup-title" tabindex="-1">Password and Privacy Checkup</h1>
-        <p class="card-copy">Follow the guide that matches your device or account, and check off activities as you complete them. You only need to do what is relevant to you, and you may have some of these already done.</p>
+        <nav class="section-directory" aria-label="Checkup sections">
+          <p class="directory-label">Checkup sections</p>
+          <ol class="directory-list">
+            <li><button class="directory-button" type="button" data-section-index="0" aria-current="step"><span class="directory-number">1</span><span>Secure your devices</span></button></li>
+            <li><button class="directory-button" type="button" data-section-index="1"><span class="directory-number">2</span><span>Spam Protection</span></button></li>
+            <li><button class="directory-button" type="button" data-section-index="2"><span class="directory-number">3</span><span>Removing Logged-in Devices</span></button></li>
+            <li><button class="directory-button" type="button" data-section-index="3"><span class="directory-number">4</span><span>Setting up MFA</span></button></li>
+          </ol>
+        </nav>
+        <div class="checkup-main">
+          <p class="eyebrow">To do Today</p>
+          <h1 id="checkup-title" tabindex="-1">Password and Privacy Checkup</h1>
+          <p class="card-copy">Follow the guide that matches your device or account, and check off activities as you complete them. You only need to do what is relevant to you, and you may have some of these already done.</p>
 
-        <div class="task-list">
+          <div class="task-list">
           <section class="task-section" aria-labelledby="task-1-title">
             <h2 id="task-1-title" tabindex="-1">1. Secure your devices</h2>
             <p class="section-description">Your major accounts need regular safety checks. This is usually as simple as confirming your email and address are current. Keeping this up to date helps prevent any safety issues! Today, we will make sure your Google or Apple account is secure, and look for other security measures you can do using Consumer Report's security quiz.</p>
@@ -306,13 +315,14 @@
               </ul>
             </div>
           </section>
+          </div>
+          <nav class="section-navigation" aria-label="Section navigation">
+            <button class="secondary-button" id="back-button" type="button" hidden>Back</button>
+            <button class="primary-button" id="okay-button" type="button">Okay</button>
+            <button class="primary-button" id="next-section-button" type="button" hidden>I'm done!</button>
+          </nav>
+          <p class="safety-note">You can choose which activities to do. Ask us if you get stuck, and never show staff your passwords or confidential information.</p>
         </div>
-        <nav class="section-navigation" aria-label="Section navigation">
-          <button class="secondary-button" id="back-button" type="button" hidden>Back</button>
-          <button class="primary-button" id="okay-button" type="button">Okay</button>
-          <button class="primary-button" id="next-section-button" type="button" hidden>I'm done!</button>
-        </nav>
-        <p class="safety-note">You can choose which activities to do. Ask us if you get stuck, and never show staff your passwords or confidential information.</p>
       </section>
     </main>
 

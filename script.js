@@ -11,6 +11,8 @@ const qrUrlInput = document.querySelector("#qr-url");
 const qrContainer = document.querySelector("#qr-container");
 const qrResult = document.querySelector("#qr-result");
 const qrStatus = document.querySelector("#qr-status");
+const pageContent = document.querySelector(".page-content");
+const directoryButtons = [...document.querySelectorAll(".directory-button")];
 let qrObjectUrl = "";
 let currentSectionIndex = 0;
 let showingTasks = false;
@@ -32,6 +34,14 @@ function renderCurrentSection() {
     section.querySelector(".section-content").hidden = !isCurrentSection || !showingTasks;
   });
 
+  directoryButtons.forEach((button, index) => {
+    if (index === currentSectionIndex) {
+      button.setAttribute("aria-current", "step");
+    } else {
+      button.removeAttribute("aria-current");
+    }
+  });
+
   backButton.hidden = !showingTasks && currentSectionIndex === 0;
   okayButton.hidden = showingTasks;
   nextSectionButton.hidden = !showingTasks;
@@ -44,6 +54,7 @@ function focusCurrentSectionHeading() {
 beginButton.addEventListener("click", () => {
   welcomeCard.hidden = true;
   checkup.hidden = false;
+  pageContent.classList.add("checkup-active");
   currentSectionIndex = 0;
   showingTasks = false;
   renderCurrentSection();
@@ -67,6 +78,7 @@ backButton.addEventListener("click", () => {
   if (currentSectionIndex === 0) {
     checkup.hidden = true;
     welcomeCard.hidden = false;
+    pageContent.classList.remove("checkup-active");
     beginButton.focus();
     return;
   }
@@ -87,6 +99,15 @@ nextSectionButton.addEventListener("click", () => {
   showingTasks = false;
   renderCurrentSection();
   focusCurrentSectionHeading();
+});
+
+directoryButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    currentSectionIndex = Number(button.dataset.sectionIndex);
+    showingTasks = false;
+    renderCurrentSection();
+    focusCurrentSectionHeading();
+  });
 });
 
 qrForm.addEventListener("submit", (event) => {
